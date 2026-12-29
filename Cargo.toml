@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Maifee Ul Asad
+[package]
+name         = "worker2d"
+description  = "MUA Engine example — Worker 2D, a factory floor that tests 2D physics and collision"
+version      = "2027.1.0"
+edition      = "2021"
+rust-version = "1.83"
+authors      = ["Maifee Ul Asad"]
+license      = "MIT"
+repository   = "https://github.com/MUAEngine/example-worker-2d"
+
+# Tracked by branch, pinned by the committed Cargo.lock — see the README of
+# example-slicer-2d for why `rev` here does not work while the engine crates
+# reference each other by branch.
+[dependencies]
+mua-app      = { git = "https://github.com/MUAEngine/app",     branch = "main" }
+mua-math     = { git = "https://github.com/MUAEngine/core",    branch = "main" }
+mua-procgen  = { git = "https://github.com/MUAEngine/core",    branch = "main" }
+mua-platform = { git = "https://github.com/MUAEngine/core",    branch = "main" }
+mua-physics  = { git = "https://github.com/MUAEngine/physics", branch = "main" }
+mua-rhi      = { git = "https://github.com/MUAEngine/render",  branch = "main" }
+mua-sprite   = { git = "https://github.com/MUAEngine/render",  branch = "main" }
+
+[lints.rust]
+rust_2018_idioms = { level = "deny", priority = -1 }
+missing_docs     = "deny"
+unsafe_code      = "forbid"
+
+[lints.clippy]
+pedantic                 = { level = "warn", priority = -1 }
+module_name_repetitions  = "allow"
+must_use_candidate       = "allow"
+cast_precision_loss      = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss           = "allow"
